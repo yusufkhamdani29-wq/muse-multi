@@ -23,9 +23,15 @@ import android.widget.Toast
 import androidx.webkit.ProfileStore
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import com.museai.container.ui.BroadcastResult
+import com.museai.container.ui.BroadcastStatus
 import com.museai.container.ui.MuseAccount
 import com.museai.container.ui.MuseUsageQuota
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
+import kotlin.coroutines.resume
 
 class MuseWebViewManager {
     private val cachedWebViews = LinkedHashMap<String, WebView>(4, 0.75f, true)
@@ -402,6 +408,162 @@ class MuseWebViewManager {
         }
     }
 
+    // ---- Broadcast: satu perintah ke semua akun (berurutan) ----
+
+    /**
+     * Mengirim [command] sebagai pesan chat ke Muse di setiap akun [accounts],
+     * satu per satu secara berurutan (WebView hangat di RAM terbatas).
+     * Hasil per akun dilaporkan lewat [onResult]. Akun yang sesinya
+     * kedaluwarsa dilewati. Timeout per akun 20 detik — bila gagal/timeout,
+     * lanjut ke akun berikutnya tanpa crash. Harus dipanggil dari thread utama.
+     */
+    suspend fun broadcastCommand(
+        context: Context,
+        accounts: List<MuseAccount>,
+        command: String,
+        onResult: (BroadcastResult) -> Unit
+    ) {
+        for (account in accounts) {
+            if (account.sessionExpired) {
+                onResult(
+                    BroadcastResult(
+                        account.id,
+                        account.label,
+                        BroadcastStatus.EXPIRED,
+                        "Sesi kedaluwarsa — login ulang dulu"
+                    )
+                )
+                continue
+            }
+            onResult(
+                BroadcastResult(
+                    account.id,
+                    account.label,
+                    BroadcastStatus.SENDING,
+                    "Membuka sesi..."
+                )
+            )
+            val result = runCatching {
+                withTimeout(BROADCAST_PER_ACCOUNT_TIMEOUT_MS) {
+                    sendChatMessage(context, account, command)
+                }
+            }.getOrNull() ?: BroadcastResult(
+                account.id,
+                account.label,
+                BroadcastStatus.FAILED,
+                "Timeout 20 detik"
+            )
+            onResult(result)
+        }
+    }
+
+    private suspend fun sendChatMessage(
+        context: Context,
+        account: MuseAccount,
+        text: String
+    ): BroadcastResult {
+        val webView = getOrCreateWebView(
+            context = context,
+            account = account,
+            onProgressChanged = {},
+            onUsageCaptured = { _, _ -> },
+            onUsageSyncFailed = {},
+            onRendererGone = {},
+            onShowFileChooser = { _, _ -> false }
+        )
+        if (webView.url.isNullOrBlank() || webView.url == "about:blank") {
+            webView.loadUrl(account.targetUrl)
+        }
+        if (!waitForComposerReady(webView)) {
+            return BroadcastResult(
+                account.id,
+                account.label,
+                BroadcastStatus.FAILED,
+                "Halaman muse.ai tidak siap"
+            )
+        }
+        return when (evaluateJs(webView, buildSendMessageJs(text))) {
+            "0" -> BroadcastResult(account.id, account.label, BroadcastStatus.SENT, "Perintah terkirim")
+            "1" -> BroadcastResult(account.id, account.label, BroadcastStatus.FAILED, "Kolom chat tidak ditemukan")
+            "2" -> BroadcastResult(account.id, account.label, BroadcastStatus.FAILED, "Tombol kirim tidak ditemukan")
+            else -> BroadcastResult(account.id, account.label, BroadcastStatus.FAILED, "Gagal mengirim")
+        }
+    }
+
+    private suspend fun waitForComposerReady(webView: WebView): Boolean {
+        val deadline = System.currentTimeMillis() + BROADCAST_PAGE_WAIT_MS
+        while (System.currentTimeMillis() < deadline) {
+            val url = webView.url.orEmpty()
+            if (url.contains("muse.ai", ignoreCase = true)) {
+                val ready = evaluateJs(webView, COMPOSER_READY_JS)
+                if (ready == "1") return true
+            }
+            delay(500L)
+        }
+        return false
+    }
+
+    private suspend fun evaluateJs(webView: WebView, script: String): String? =
+        suspendCancellableCoroutine { cont ->
+            webView.evaluateJavascript(script) { result ->
+                if (cont.isActive) cont.resume(result)
+            }
+        }
+
+    /**
+     * JS pengirim pesan (best-effort): cari kolom composer chat muse.ai lewat
+     * beberapa selector, isi teks lewat native setter + event input (agar
+     * dikenali framework React), lalu klik tombol kirim atau kirim tombol Enter.
+     * Mengembalikan kode: 0 = ok, 1 = composer tidak ditemukan,
+     * 2 = tombol kirim tidak ditemukan, 3 = error saat mengisi teks.
+     * Selector perlu dites langsung di HP karena DOM muse.ai bisa berubah.
+     */
+    private fun buildSendMessageJs(text: String): String {
+        val quotedText = JSONObject.quote(text)
+        return """
+            (function(){
+              function findComposer(){
+                var sels = ['textarea', '[contenteditable="true"]', '[data-testid*="composer"]', '[data-testid*="chat-input"]', '[data-testid*="message-input"]', '[data-testid*="prompt"]'];
+                for (var i = 0; i < sels.length; i++) {
+                  var els = document.querySelectorAll(sels[i]);
+                  for (var j = 0; j < els.length; j++) {
+                    var el = els[j];
+                    if (el && el.offsetParent !== null && !el.disabled) return el;
+                  }
+                }
+                return null;
+              }
+              var composer = findComposer();
+              if (!composer) return 1;
+              var text = $quotedText;
+              try {
+                if (composer.tagName === 'TEXTAREA' || composer.tagName === 'INPUT') {
+                  var proto = composer.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+                  var desc = Object.getOwnPropertyDescriptor(proto, 'value');
+                  if (desc && desc.set) { desc.set.call(composer, text); } else { composer.value = text; }
+                  composer.dispatchEvent(new Event('input', {bubbles: true}));
+                } else {
+                  composer.focus();
+                  document.execCommand('insertText', false, text);
+                  composer.dispatchEvent(new Event('input', {bubbles: true}));
+                }
+              } catch (e) { return 3; }
+              var form = composer.closest('form');
+              var btn = null;
+              if (form) btn = form.querySelector('[data-testid*="send"], button[type="submit"], button[aria-label*="Send" i]');
+              if (!btn) btn = document.querySelector('[data-testid*="send"], button[aria-label*="Send" i]');
+              if (btn && !btn.disabled) { btn.click(); return 0; }
+              try {
+                var opts = {key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true};
+                composer.dispatchEvent(new KeyboardEvent('keydown', opts));
+                composer.dispatchEvent(new KeyboardEvent('keypress', opts));
+                composer.dispatchEvent(new KeyboardEvent('keyup', opts));
+                return 0;
+              } catch (e) { return 2; }
+            })()
+        """.trimIndent()
+    }
+
     private inner class MuseUsageBridge(
         private val accountId: String
     ) {
@@ -502,7 +664,27 @@ class MuseWebViewManager {
     }
 
     companion object {
-        private const val MAX_WARM_WEBVIEWS = 3
+        private const val MAX_WARM_WEBVIEWS = 15
+        private const val BROADCAST_PER_ACCOUNT_TIMEOUT_MS = 20_000L
+        private const val BROADCAST_PAGE_WAIT_MS = 15_000L
+        private val COMPOSER_READY_JS = """
+            (function(){
+              if (!window.__museFindComposer) {
+                window.__museFindComposer = function(){
+                  var sels = ['textarea', '[contenteditable="true"]', '[data-testid*="composer"]', '[data-testid*="chat-input"]', '[data-testid*="message-input"]', '[data-testid*="prompt"]'];
+                  for (var i = 0; i < sels.length; i++) {
+                    var els = document.querySelectorAll(sels[i]);
+                    for (var j = 0; j < els.length; j++) {
+                      var el = els[j];
+                      if (el && el.offsetParent !== null && !el.disabled) return el;
+                    }
+                  }
+                  return null;
+                };
+              }
+              return (document.readyState === 'complete' && !!window.__museFindComposer()) ? 1 : 0;
+            })()
+        """.trimIndent()
         private val USAGE_OBSERVER_JS = """
             (function() {
               if (!location.hostname || location.hostname.indexOf('muse.ai') === -1) return;

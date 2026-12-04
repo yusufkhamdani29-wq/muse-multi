@@ -24,7 +24,7 @@ class AccountRepository(context: Context) {
                     id = "muse_profile_1",
                     label = "Muse 1",
                     status = AccountStatus.NEW,
-                    accentId = AccentPreset.TEAL.id,
+                    accentId = AccentPreset.BLUE.id,
                     lastOpenedText = "Belum dibuka"
                 )
             )
@@ -46,7 +46,7 @@ class AccountRepository(context: Context) {
                             id = obj.getString("id"),
                             label = obj.getString("label"),
                             status = status,
-                            accentId = obj.optString("accentId", AccentPreset.TEAL.id),
+                            accentId = obj.optString("accentId", AccentPreset.BLUE.id),
                             lastOpenedText = obj.optString("lastOpenedText", "Belum dibuka"),
                             targetUrl = obj.optString("targetUrl", MuseAccount.MUSE_BASE_URL),
                             openCount = obj.optInt("openCount", 0),

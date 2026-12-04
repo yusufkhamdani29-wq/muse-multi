@@ -45,6 +45,7 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.QueryStats
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -89,6 +90,7 @@ fun AccountSwitcherScreen(
     onRefreshTelemetry: () -> Unit,
     onOpenAccount: (MuseAccount) -> Unit,
     onAddAccountClick: () -> Unit,
+    onBroadcastClick: () -> Unit,
     onRenameAccount: (MuseAccount, String) -> Unit,
     onResetSession: (MuseAccount) -> Unit,
     onDeleteAccount: (MuseAccount) -> Unit,
@@ -118,6 +120,7 @@ fun AccountSwitcherScreen(
                         onRefreshTelemetry = onRefreshTelemetry,
                         onOpenAccount = onOpenAccount,
                         onAddAccountClick = onAddAccountClick,
+                        onBroadcastClick = onBroadcastClick,
                         onRename = { renamingAccount = it },
                         onReset = { resettingAccount = it },
                         onDelete = { deletingAccount = it }
@@ -179,8 +182,7 @@ fun AccountSwitcherScreen(
                         Surface(
                             onClick = onAddAccountClick,
                             shape = CircleShape,
-                            color = MuseColors.Yellow,
-                            border = BorderStroke(2.dp, MuseColors.Ink),
+                            color = MuseColors.Blue,
                             shadowElevation = 4.dp
                         ) {
                             Row(
@@ -193,13 +195,13 @@ fun AccountSwitcherScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Add,
                                     contentDescription = "Tambah Akun",
-                                    tint = MuseColors.Ink,
+                                    tint = Color.White,
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Text(
                                     text = "Tambah",
                                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
-                                    color = MuseColors.Ink,
+                                    color = Color.White,
                                     maxLines = 1
                                 )
                             }
@@ -261,6 +263,7 @@ private fun AccountsPage(
     onRefreshTelemetry: () -> Unit,
     onOpenAccount: (MuseAccount) -> Unit,
     onAddAccountClick: () -> Unit,
+    onBroadcastClick: () -> Unit,
     onRename: (MuseAccount) -> Unit,
     onReset: (MuseAccount) -> Unit,
     onDelete: (MuseAccount) -> Unit
@@ -299,6 +302,10 @@ private fun AccountsPage(
             )
         }
 
+        item(key = "broadcast_card", contentType = "broadcast_card") {
+            BroadcastPromoCard(onBroadcastClick = onBroadcastClick)
+        }
+
         item(key = "filter_section", contentType = "filter_section") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
@@ -319,7 +326,7 @@ private fun AccountsPage(
                         Text(
                             text = "${filteredAccounts.size}/${accounts.size} profil",
                             style = MaterialTheme.typography.labelMedium,
-                            color = MuseColors.TealInk,
+                            color = MuseColors.BlueInk,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
@@ -357,6 +364,74 @@ private fun AccountsPage(
                     onRename = { onRename(account) },
                     onReset = { onReset(account) },
                     onDelete = { onDelete(account) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BroadcastPromoCard(
+    onBroadcastClick: () -> Unit
+) {
+    BentoCard(
+        onClick = onBroadcastClick,
+        shape = RoundedCornerShape(16.dp),
+        containerColor = MuseColors.Blue,
+        borderColor = MuseColors.BlueDeep,
+        borderWidth = 1.dp,
+        shadowElevation = 1.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = Color.White.copy(alpha = 0.16f),
+                modifier = Modifier.size(44.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Rounded.Send,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = "Kirim Perintah ke Semua Akun",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = "Satu perintah, semua akun Muse bergerak",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFDBEAFE),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Surface(
+                shape = CircleShape,
+                color = Color.White
+            ) {
+                Text(
+                    text = "Kirim",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MuseColors.Blue,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                 )
             }
         }
@@ -419,7 +494,7 @@ private fun MobileNavDockItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val contentColor = if (selected) MuseColors.Ink else Color(0xFFCFCBB8)
+    val contentColor = if (selected) MuseColors.Ink else MuseColors.TextMuted
     Box(
         modifier = modifier
             .height(48.dp)
@@ -445,7 +520,7 @@ private fun MobileNavDockItem(
                         modifier = Modifier
                             .offset(x = 10.dp, y = (-4).dp)
                             .clip(CircleShape)
-                            .background(MuseColors.Yellow)
+                            .background(MuseColors.Sky)
                             .padding(horizontal = 4.dp, vertical = 1.dp)
                     ) {
                         Text(
@@ -511,7 +586,7 @@ internal fun MonitorHeaderBlock(
             )
             Surface(
                 shape = CircleShape,
-                color = MuseColors.YellowSoft
+                color = MuseColors.SkySoft
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -523,12 +598,12 @@ internal fun MonitorHeaderBlock(
                             .size(6.dp)
                             .graphicsLayer { alpha = pulseAlpha }
                             .clip(CircleShape)
-                            .background(MuseColors.TealDeep)
+                            .background(MuseColors.BlueDeep)
                     )
                     Text(
                         text = if (telemetry.isProbing) "SYNC..." else "LIVE • ${telemetry.lastUpdatedText}",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MuseColors.YellowInk,
+                        color = MuseColors.SkyInk,
                         maxLines = 1
                     )
                 }
@@ -537,7 +612,7 @@ internal fun MonitorHeaderBlock(
 
         Surface(
             shape = RoundedCornerShape(28.dp),
-            color = MuseColors.Teal,
+            color = MuseColors.Blue,
             modifier = Modifier.fillMaxWidth()
         ) {
             Box(
@@ -551,7 +626,7 @@ internal fun MonitorHeaderBlock(
                         .offset(x = 34.dp, y = (-42).dp)
                         .size(125.dp)
                         .clip(CircleShape)
-                        .background(MuseColors.Yellow)
+                        .background(MuseColors.Sky)
                 )
                 Box(
                     modifier = Modifier
@@ -559,7 +634,7 @@ internal fun MonitorHeaderBlock(
                         .offset(x = (-74).dp, y = 56.dp)
                         .size(104.dp)
                         .clip(CircleShape)
-                        .background(MuseColors.Pink)
+                        .background(MuseColors.Steel)
                 )
 
                 Row(
@@ -578,7 +653,7 @@ internal fun MonitorHeaderBlock(
                             Icon(
                                 imageVector = Icons.Rounded.Hub,
                                 contentDescription = null,
-                                tint = MuseColors.Teal,
+                                tint = MuseColors.Blue,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
@@ -601,10 +676,10 @@ internal fun MonitorHeaderBlock(
                             )
 
                             val (statusBg, statusTextColor, statusText) = when {
-                                telemetry.isProbing -> Triple(MuseColors.YellowSoft, MuseColors.YellowInk, "Uji")
-                                telemetry.museOnline == true -> Triple(MuseColors.TealBg, MuseColors.TealInk, "Online")
-                                telemetry.museOnline == false -> Triple(MuseColors.PinkSoft, MuseColors.PinkDeep, "Offline")
-                                else -> Triple(MuseColors.SurfaceSand, MuseColors.Ink, "Siap")
+                                telemetry.isProbing -> Triple(MuseColors.SkySoft, MuseColors.SkyInk, "Uji")
+                                telemetry.museOnline == true -> Triple(MuseColors.BlueBg, MuseColors.BlueInk, "Online")
+                                telemetry.museOnline == false -> Triple(MuseColors.SteelSoft, MuseColors.SteelInk, "Offline")
+                                else -> Triple(MuseColors.SurfaceMuted, MuseColors.Ink, "Siap")
                             }
                             Surface(
                                 shape = CircleShape,
@@ -622,7 +697,7 @@ internal fun MonitorHeaderBlock(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFFE3F3EE),
+                            color = Color(0xFFDBEAFE),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -631,8 +706,7 @@ internal fun MonitorHeaderBlock(
                     Surface(
                         onClick = onRefresh,
                         shape = CircleShape,
-                        color = MuseColors.Yellow,
-                        border = BorderStroke(2.dp, MuseColors.Ink)
+                        color = Color.White
                     ) {
                         Box(
                             modifier = Modifier.size(40.dp),
@@ -641,7 +715,7 @@ internal fun MonitorHeaderBlock(
                             Icon(
                                 imageVector = Icons.Rounded.Refresh,
                                 contentDescription = "Segarkan telemetri",
-                                tint = MuseColors.Ink,
+                                tint = MuseColors.Blue,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -697,17 +771,17 @@ private fun DarkPillFilterDock(
                             style = MaterialTheme.typography.labelLarge.copy(
                                 fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold
                             ),
-                            color = if (selected) MuseColors.Ink else Color(0xFFE8E4D2),
+                            color = if (selected) MuseColors.Ink else MuseColors.TextMuted,
                             maxLines = 1
                         )
                         Surface(
                             shape = CircleShape,
-                            color = if (selected) MuseColors.Yellow else Color.White.copy(alpha = 0.16f)
+                            color = if (selected) MuseColors.Sky else Color.White.copy(alpha = 0.16f)
                         ) {
                             Text(
                                 text = "$count",
                                 style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
-                                color = if (selected) MuseColors.Ink else Color(0xFFF4F0DE),
+                                color = if (selected) MuseColors.Ink else Color.White,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }
@@ -777,7 +851,7 @@ private fun AccountProfileCard(
                                 .background(MuseColors.SurfaceWhite)
                                 .padding(2.dp)
                                 .clip(CircleShape)
-                                .background(MuseColors.Teal)
+                                .background(MuseColors.Blue)
                         )
                     }
                 }
@@ -801,7 +875,7 @@ private fun AccountProfileCard(
                         Text(
                             text = "Terdeteksi: $detected",
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                            color = MuseColors.TealInk,
+                            color = MuseColors.BlueInk,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -816,16 +890,16 @@ private fun AccountProfileCard(
                         if (account.unreadCount > 0) {
                             CompactTagPill(
                                 text = "✉ ${account.unreadCount} pesan",
-                                bg = MuseColors.PinkBg,
-                                fg = MuseColors.PinkDeep
+                                bg = MuseColors.SteelBg,
+                                fg = MuseColors.SteelInk
                             )
                         }
 
                         if (account.pendingApprovalsCount > 0) {
                             CompactTagPill(
                                 text = "${account.pendingApprovalsCount} approval",
-                                bg = MuseColors.YellowBg,
-                                fg = MuseColors.YellowInk
+                                bg = MuseColors.SkyBg,
+                                fg = MuseColors.SkyInk
                             )
                         }
 
@@ -837,16 +911,16 @@ private fun AccountProfileCard(
                         if (hasSavedCookie) {
                             CompactTagPill(
                                 text = "Cookie Tersimpan",
-                                bg = MuseColors.LavenderBg,
-                                fg = MuseColors.LavenderDeep
+                                bg = MuseColors.NavyBg,
+                                fg = MuseColors.NavyInk
                             )
                         }
 
                         if (isWarmInRam) {
                             CompactTagPill(
                                 text = "RAM Aktif",
-                                bg = MuseColors.TealSoft,
-                                fg = MuseColors.TealInk
+                                bg = MuseColors.BlueSoft,
+                                fg = MuseColors.BlueInk
                             )
                         }
                     }
@@ -881,12 +955,12 @@ private fun AccountProfileCard(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Reset Sesi", color = MuseColors.OrangeInk) },
+                            text = { Text("Reset Sesi", color = MuseColors.SlateInk) },
                             leadingIcon = {
                                 Icon(
                                     imageVector = Icons.Rounded.Refresh,
                                     contentDescription = null,
-                                    tint = MuseColors.OrangeInk
+                                    tint = MuseColors.SlateInk
                                 )
                             },
                             onClick = {
@@ -986,7 +1060,7 @@ private fun AccountProfileCard(
                     Surface(
                         onClick = onOpen,
                         shape = CircleShape,
-                        color = if (isWarmInRam) MuseColors.Yellow else MuseColors.Teal,
+                        color = if (isWarmInRam) MuseColors.Sky else MuseColors.Blue,
                         border = if (isWarmInRam) BorderStroke(1.5.dp, MuseColors.Ink) else null
                     ) {
                         Row(
@@ -1017,7 +1091,7 @@ private fun AccountProfileCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(4.dp)
-                    .background(MuseColors.SurfaceSand)
+                    .background(MuseColors.SurfaceMuted)
             ) {
                 Box(
                     modifier = Modifier
@@ -1038,7 +1112,7 @@ private fun AccountUsageQuotaSection(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        color = MuseColors.TealBg.copy(alpha = 0.55f),
+        color = MuseColors.BlueBg.copy(alpha = 0.55f),
         border = BorderStroke(1.dp, MuseColors.BorderSubtle)
     ) {
         Column(
@@ -1059,13 +1133,13 @@ private fun AccountUsageQuotaSection(
                     Text(
                         text = "Kuota Token",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
-                        color = MuseColors.TealInk
+                        color = MuseColors.BlueInk
                     )
                     if (quota.planName.isNotEmpty()) {
                         CompactTagPill(
                             text = quota.planName,
-                            bg = MuseColors.YellowSoft,
-                            fg = MuseColors.YellowInk
+                            bg = MuseColors.SkySoft,
+                            fg = MuseColors.SkyInk
                         )
                     }
                 }
@@ -1082,8 +1156,8 @@ private fun AccountUsageQuotaSection(
             quota.weeklyUsedPercent?.let { weeklyPct ->
                 val barColor = when {
                     weeklyPct >= 90 -> MuseColors.DangerRed
-                    weeklyPct >= 70 -> MuseColors.Yellow
-                    else -> MuseColors.Teal
+                    weeklyPct >= 70 -> MuseColors.Sky
+                    else -> MuseColors.Blue
                 }
                 val rightLabel = buildString {
                     append("$weeklyPct% used")
@@ -1115,7 +1189,7 @@ private fun AccountUsageQuotaSection(
                     title = title,
                     valueText = rightLabel,
                     percent = extraPct,
-                    barColor = MuseColors.LavenderDeep
+                    barColor = MuseColors.NavyInk
                 )
             }
         }
@@ -1170,8 +1244,8 @@ private fun QuotaBarRow(
 @Composable
 private fun StatusBadge(status: AccountStatus) {
     val (bg, fg, dot) = when (status) {
-        AccountStatus.ACTIVE -> Triple(MuseColors.TealBg, MuseColors.TealInk, MuseColors.Teal)
-        AccountStatus.NEW -> Triple(MuseColors.YellowBg, MuseColors.YellowInk, MuseColors.Yellow)
+        AccountStatus.ACTIVE -> Triple(MuseColors.BlueBg, MuseColors.BlueInk, MuseColors.Blue)
+        AccountStatus.NEW -> Triple(MuseColors.SkyBg, MuseColors.SkyInk, MuseColors.Sky)
     }
     Surface(
         shape = CircleShape,
@@ -1233,10 +1307,10 @@ private fun VmStatePill(
     if (state.isEmpty()) return
 
     val (bg, fg, dot) = when (state) {
-        "live", "running", "active" -> Triple(MuseColors.TealBg, MuseColors.TealInk, MuseColors.Teal)
-        "sleeping", "sleep", "idle", "paused" -> Triple(MuseColors.SurfaceSand, MuseColors.Ink, MuseColors.TextMuted)
+        "live", "running", "active" -> Triple(MuseColors.BlueBg, MuseColors.BlueInk, MuseColors.Blue)
+        "sleeping", "sleep", "idle", "paused" -> Triple(MuseColors.SurfaceMuted, MuseColors.Ink, MuseColors.TextMuted)
         "error", "failed", "dead" -> Triple(MuseColors.DangerRed.copy(alpha = 0.14f), MuseColors.DangerInk, MuseColors.DangerRed)
-        else -> Triple(MuseColors.YellowBg, MuseColors.YellowInk, MuseColors.Yellow)
+        else -> Triple(MuseColors.SkyBg, MuseColors.SkyInk, MuseColors.Sky)
     }
 
     Surface(shape = CircleShape, color = bg) {
@@ -1322,7 +1396,7 @@ private fun EmptyAccountsCard(
                 TextButton(onClick = onAddClick) {
                     Text(
                         text = "+ Tambah Profil Pertama",
-                        color = MuseColors.Teal,
+                        color = MuseColors.Blue,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -1357,13 +1431,13 @@ private fun RenameAccountDialog(
                 singleLine = true,
                 label = { Text("Label Akun") },
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MuseColors.Teal,
+                    focusedBorderColor = MuseColors.Blue,
                     unfocusedBorderColor = MuseColors.BorderStrong,
                     focusedTextColor = MuseColors.Ink,
                     unfocusedTextColor = MuseColors.Ink,
-                    focusedLabelColor = MuseColors.Teal,
+                    focusedLabelColor = MuseColors.Blue,
                     unfocusedLabelColor = MuseColors.TextSecondary,
-                    cursorColor = MuseColors.Teal
+                    cursorColor = MuseColors.Blue
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -1373,7 +1447,7 @@ private fun RenameAccountDialog(
                 onClick = { onConfirm(trimmed) },
                 enabled = trimmed.isNotEmpty()
             ) {
-                Text("Simpan", color = MuseColors.Teal, fontWeight = FontWeight.Bold)
+                Text("Simpan", color = MuseColors.Blue, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -1414,7 +1488,7 @@ private fun ConfirmActionDialog(
             TextButton(onClick = onConfirm) {
                 Text(
                     text = confirmLabel,
-                    color = if (isDestructive) MuseColors.DangerRed else MuseColors.Teal,
+                    color = if (isDestructive) MuseColors.DangerRed else MuseColors.Blue,
                     fontWeight = FontWeight.Bold
                 )
             }

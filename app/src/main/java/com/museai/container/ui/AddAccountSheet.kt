@@ -50,7 +50,7 @@ fun AddAccountSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var label by remember(suggestedLabel) { mutableStateOf(suggestedLabel) }
-    var selectedAccent by remember { mutableStateOf(AccentPreset.TEAL) }
+    var selectedAccent by remember { mutableStateOf(AccentPreset.BLUE) }
     val trimmedLabel = label.trim()
 
     ModalBottomSheet(
@@ -89,15 +89,15 @@ fun AddAccountSheet(
                 placeholder = { Text("Contoh: Muse 1, Studio A", color = MuseColors.TextMuted) },
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MuseColors.Teal,
+                    focusedBorderColor = MuseColors.Blue,
                     unfocusedBorderColor = MuseColors.BorderStrong,
                     focusedContainerColor = MuseColors.SurfaceWhite,
                     unfocusedContainerColor = MuseColors.SurfaceWhite,
                     focusedTextColor = MuseColors.Ink,
                     unfocusedTextColor = MuseColors.Ink,
-                    focusedLabelColor = MuseColors.Teal,
+                    focusedLabelColor = MuseColors.Blue,
                     unfocusedLabelColor = MuseColors.TextSecondary,
-                    cursorColor = MuseColors.Teal
+                    cursorColor = MuseColors.Blue
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -152,8 +152,8 @@ fun AddAccountSheet(
 
             Surface(
                 shape = RoundedCornerShape(18.dp),
-                color = MuseColors.TealBg,
-                border = BorderStroke(1.dp, MuseColors.TealSoft)
+                color = MuseColors.BlueBg,
+                border = BorderStroke(1.dp, MuseColors.BlueSoft)
             ) {
                 Row(
                     modifier = Modifier
@@ -165,13 +165,13 @@ fun AddAccountSheet(
                     Icon(
                         imageVector = Icons.Rounded.Lock,
                         contentDescription = null,
-                        tint = MuseColors.TealInk,
+                        tint = MuseColors.BlueInk,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
                         text = "Cookie, cache, dan sesi login dipisahkan sepenuhnya dari akun lain.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MuseColors.TealInk
+                        color = MuseColors.BlueInk
                     )
                 }
             }
@@ -183,11 +183,10 @@ fun AddAccountSheet(
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = CircleShape,
-                border = BorderStroke(2.dp, MuseColors.Ink),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MuseColors.Yellow,
-                    contentColor = MuseColors.Ink,
-                    disabledContainerColor = MuseColors.SurfaceSand,
+                    containerColor = MuseColors.Blue,
+                    contentColor = Color.White,
+                    disabledContainerColor = MuseColors.SurfaceMuted,
                     disabledContentColor = MuseColors.TextMuted
                 )
             ) {

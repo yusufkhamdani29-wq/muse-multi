@@ -125,7 +125,7 @@ fun WebViewWorkspaceScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(MuseColors.ObsidianBg)
+            .background(MuseColors.WorkspaceBg)
             .statusBarsPadding()
     ) {
         key(activeAccount.id, renderEpoch) {
@@ -160,8 +160,8 @@ fun WebViewWorkspaceScreen(
                     .fillMaxWidth()
                     .height(2.dp)
                     .align(Alignment.TopCenter),
-                color = MuseColors.MintPrimary,
-                trackColor = MuseColors.ObsidianBg
+                color = MuseColors.Blue,
+                trackColor = MuseColors.WorkspaceBg
             )
         }
 
@@ -254,7 +254,7 @@ private fun CollapsedProfilePill(
 
     Surface(
         shape = CircleShape,
-        color = MuseColors.SurfaceGlass,
+        color = MuseColors.WorkspaceGlass,
         border = BorderStroke(1.dp, MuseColors.WorkspaceBorder),
         shadowElevation = 6.dp,
         modifier = Modifier.pointerInput(account.id) {
@@ -344,7 +344,7 @@ private fun ExpandedQuickBar(
 
     Surface(
         shape = RoundedCornerShape(24.dp),
-        color = MuseColors.SurfaceGlass,
+        color = MuseColors.WorkspaceGlass,
         border = BorderStroke(1.dp, MuseColors.WorkspaceBorder),
         shadowElevation = 8.dp,
         modifier = Modifier.pointerInput(activeAccount.id) {
@@ -422,14 +422,14 @@ private fun ExpandedQuickBar(
                     Icon(
                         imageVector = Icons.Rounded.SwapHoriz,
                         contentDescription = "Pindah akun cepat",
-                        tint = MuseColors.Yellow
+                        tint = MuseColors.Blue
                     )
                 }
 
                 DropdownMenu(
                     expanded = switcherMenuExpanded,
                     onDismissRequest = { onToggleSwitcherMenu(false) },
-                    containerColor = MuseColors.SurfaceElevated
+                    containerColor = MuseColors.WorkspaceSurface
                 ) {
                     allAccounts.forEach { account ->
                         val isCurrent = account.id == activeAccount.id
@@ -437,7 +437,7 @@ private fun ExpandedQuickBar(
                             text = {
                                 Text(
                                     text = if (isCurrent) "${account.label} (Aktif)" else account.label,
-                                    color = if (isCurrent) MuseColors.Yellow else MuseColors.WorkspaceTextPrimary
+                                    color = if (isCurrent) MuseColors.Blue else MuseColors.WorkspaceTextPrimary
                                 )
                             },
                             leadingIcon = {
@@ -461,7 +461,7 @@ private fun ExpandedQuickBar(
                 Icon(
                     imageVector = Icons.Rounded.QueryStats,
                     contentDescription = "Sinkronkan kuota Muse",
-                    tint = MuseColors.MintPrimary
+                    tint = MuseColors.Blue
                 )
             }
 
@@ -527,7 +527,7 @@ private fun WebShortcutChip(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
-        color = MuseColors.Yellow,
+        color = MuseColors.Blue,
         modifier = modifier
     ) {
         Row(
@@ -538,14 +538,14 @@ private fun WebShortcutChip(
             Icon(
                 imageVector = icon,
                 contentDescription = label,
-                tint = MuseColors.InkOnMint,
+                tint = Color.White,
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                color = MuseColors.InkOnMint,
+                color = Color.White,
                 maxLines = 1
             )
         }

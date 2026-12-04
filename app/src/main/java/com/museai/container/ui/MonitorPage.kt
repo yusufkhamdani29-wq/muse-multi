@@ -142,15 +142,15 @@ private fun MonitorMetaStrip(
             HeaderMetaPill(
                 label = "Profil",
                 value = "$accountsCount Akun",
-                valueBg = MuseColors.SurfaceSand,
+                valueBg = MuseColors.SurfaceMuted,
                 valueColor = MuseColors.Ink,
                 modifier = Modifier.weight(1f)
             )
             HeaderMetaPill(
                 label = "Cookie",
                 value = "${telemetry.cookieProfileCount}/$accountsCount Login",
-                valueBg = MuseColors.LavenderSoft,
-                valueColor = MuseColors.LavenderDeep,
+                valueBg = MuseColors.NavySoft,
+                valueColor = MuseColors.NavyInk,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -161,8 +161,8 @@ private fun MonitorMetaStrip(
             HeaderMetaPill(
                 label = "Tab RAM",
                 value = "${telemetry.warmWebViewCount} Warm",
-                valueBg = MuseColors.TealBg,
-                valueColor = MuseColors.TealInk,
+                valueBg = MuseColors.BlueBg,
+                valueColor = MuseColors.BlueInk,
                 modifier = Modifier.weight(1f)
             )
             val probePillValue = when {
@@ -171,8 +171,8 @@ private fun MonitorMetaStrip(
                 telemetry.museOnline == false -> "Offline"
                 else -> "-- ms"
             }
-            val probePillBg = if (telemetry.museOnline == false) MuseColors.PinkSoft else MuseColors.YellowBg
-            val probePillText = if (telemetry.museOnline == false) MuseColors.PinkDeep else MuseColors.YellowInk
+            val probePillBg = if (telemetry.museOnline == false) MuseColors.SteelSoft else MuseColors.SkyBg
+            val probePillText = if (telemetry.museOnline == false) MuseColors.SteelInk else MuseColors.SkyInk
             HeaderMetaPill(
                 label = "muse.ai",
                 value = probePillValue,
@@ -247,8 +247,8 @@ private fun HeroSessionSummaryCard(
 
     BentoCard(
         shape = RoundedCornerShape(28.dp),
-        containerColor = MuseColors.YellowBg,
-        borderColor = MuseColors.YellowSoft,
+        containerColor = MuseColors.SkyBg,
+        borderColor = MuseColors.SkySoft,
         borderWidth = 1.dp,
         shadowElevation = 0.dp
     ) {
@@ -263,7 +263,7 @@ private fun HeroSessionSummaryCard(
                     .offset(x = 34.dp, y = (-42).dp)
                     .size(135.dp)
                     .clip(CircleShape)
-                    .background(MuseColors.YellowSoft.copy(alpha = 0.72f))
+                    .background(MuseColors.SkySoft.copy(alpha = 0.72f))
             )
 
             Column(
@@ -324,11 +324,11 @@ private fun HeroSessionSummaryCard(
                                 drawArc(
                                     brush = Brush.sweepGradient(
                                         colors = listOf(
-                                            MuseColors.Teal,
-                                            MuseColors.LavenderDeep,
-                                            MuseColors.Pink,
-                                            MuseColors.Orange,
-                                            MuseColors.Teal
+                                            MuseColors.Blue,
+                                            MuseColors.NavyInk,
+                                            MuseColors.Steel,
+                                            MuseColors.Slate,
+                                            MuseColors.Blue
                                         )
                                     ),
                                     startAngle = 135f,
@@ -368,7 +368,7 @@ private fun HeroSessionSummaryCard(
                                 fontSize = 10.sp,
                                 letterSpacing = 0.5.sp
                             ),
-                            color = MuseColors.YellowInk
+                            color = MuseColors.SkyInk
                         )
                         Row(
                             verticalAlignment = Alignment.Bottom,
@@ -402,25 +402,25 @@ private fun HeroSessionSummaryCard(
                     HeroMiniPillCard(
                         label = "Dibuka",
                         value = "${totalOpens}x",
-                        containerColor = MuseColors.PinkBg,
-                        borderColor = MuseColors.PinkSoft,
-                        valueColor = MuseColors.PinkDeep,
+                        containerColor = MuseColors.SteelBg,
+                        borderColor = MuseColors.SteelSoft,
+                        valueColor = MuseColors.SteelInk,
                         modifier = Modifier.weight(1f)
                     )
                     HeroMiniPillCard(
                         label = "Durasi",
                         value = formatCompactDuration(totalDurationSeconds),
-                        containerColor = MuseColors.TealBg,
-                        borderColor = MuseColors.TealSoft,
-                        valueColor = MuseColors.TealInk,
+                        containerColor = MuseColors.BlueBg,
+                        borderColor = MuseColors.BlueSoft,
+                        valueColor = MuseColors.BlueInk,
                         modifier = Modifier.weight(1f)
                     )
                     HeroMiniPillCard(
                         label = "Login",
                         value = "$cookieCount/$totalAccounts",
-                        containerColor = MuseColors.LavenderBg,
-                        borderColor = MuseColors.LavenderSoft,
-                        valueColor = MuseColors.LavenderDeep,
+                        containerColor = MuseColors.NavyBg,
+                        borderColor = MuseColors.NavySoft,
+                        valueColor = MuseColors.NavyInk,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -475,8 +475,8 @@ private fun HeroActivityAndDistributionCard(
 
     BentoCard(
         shape = RoundedCornerShape(28.dp),
-        containerColor = MuseColors.Teal,
-        borderColor = MuseColors.TealDeep,
+        containerColor = MuseColors.Blue,
+        borderColor = MuseColors.BlueDeep,
         borderWidth = 1.dp,
         shadowElevation = 0.dp
     ) {
@@ -500,17 +500,17 @@ private fun HeroActivityAndDistributionCard(
                     Text(
                         text = "Distribusi pembukaan profil & tren harian",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFFD5EFE7)
+                        color = Color(0xFFDBEAFE)
                     )
                 }
                 Surface(
                     shape = CircleShape,
-                    color = MuseColors.YellowSoft
+                    color = MuseColors.SkySoft
                 ) {
                     Text(
                         text = "$weekTotal sesi",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MuseColors.YellowInk,
+                        color = MuseColors.SkyInk,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
@@ -522,14 +522,14 @@ private fun HeroActivityAndDistributionCard(
                         .fillMaxWidth()
                         .height(10.dp)
                         .clip(CircleShape)
-                        .background(MuseColors.TealDeep),
+                        .background(MuseColors.BlueDeep),
                     horizontalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     if (accounts.isEmpty()) {
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(MuseColors.TealSoft.copy(alpha = 0.4f))
+                                .background(MuseColors.BlueSoft.copy(alpha = 0.4f))
                         )
                     } else {
                         accounts.forEach { acc ->
@@ -593,13 +593,13 @@ private fun HeroActivityAndDistributionCard(
 private fun ActivitySparklineBars(dailyActivity: List<DailyActivityPoint>) {
     val maxCount = dailyActivity.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
     val barPalette = listOf(
-        MuseColors.Pink,
-        MuseColors.Yellow,
-        MuseColors.LavenderDeep,
-        MuseColors.Orange,
-        MuseColors.Teal,
-        MuseColors.Pink,
-        MuseColors.TealDeep
+        MuseColors.Steel,
+        MuseColors.Sky,
+        MuseColors.NavyInk,
+        MuseColors.Slate,
+        MuseColors.Blue,
+        MuseColors.Steel,
+        MuseColors.BlueDeep
     )
 
     Surface(
@@ -622,8 +622,8 @@ private fun ActivitySparklineBars(dailyActivity: List<DailyActivityPoint>) {
                     animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing),
                     label = "bar_height_$index"
                 )
-                val activeColor = if (isToday) MuseColors.Teal else barPalette[index % barPalette.size]
-                val barColor = if (point.count == 0) MuseColors.SurfaceSand else activeColor
+                val activeColor = if (isToday) MuseColors.Blue else barPalette[index % barPalette.size]
+                val barColor = if (point.count == 0) MuseColors.SurfaceMuted else activeColor
 
                 Column(
                     modifier = Modifier.weight(1f),
@@ -655,7 +655,7 @@ private fun ActivitySparklineBars(dailyActivity: List<DailyActivityPoint>) {
                             fontSize = 10.sp,
                             fontWeight = if (isToday) FontWeight.ExtraBold else FontWeight.SemiBold
                         ),
-                        color = if (isToday) MuseColors.TealInk else MuseColors.TextSecondary,
+                        color = if (isToday) MuseColors.BlueInk else MuseColors.TextSecondary,
                         maxLines = 1
                     )
                 }
@@ -686,10 +686,10 @@ private fun TelemetryKpiGrid(
                     telemetry.deviceRamTotalGb,
                     telemetry.deviceRamPercent
                 ),
-                containerColor = MuseColors.PinkBg,
-                borderColor = MuseColors.PinkSoft,
-                accentColor = MuseColors.PinkDeep,
-                barColor = MuseColors.Pink,
+                containerColor = MuseColors.SteelBg,
+                borderColor = MuseColors.SteelSoft,
+                accentColor = MuseColors.SteelInk,
+                barColor = MuseColors.Steel,
                 progress = heapRatio,
                 modifier = Modifier.weight(1f)
             )
@@ -700,10 +700,10 @@ private fun TelemetryKpiGrid(
                 title = "DATA PROFIL",
                 mainValue = formatBytes(telemetry.profileStorageBytes),
                 subValue = String.format(Locale.US, "Bebas %.1f GB", telemetry.deviceFreeGb),
-                containerColor = MuseColors.TealBg,
-                borderColor = MuseColors.TealSoft,
-                accentColor = MuseColors.TealInk,
-                barColor = MuseColors.Teal,
+                containerColor = MuseColors.BlueBg,
+                borderColor = MuseColors.BlueSoft,
+                accentColor = MuseColors.BlueInk,
+                barColor = MuseColors.Blue,
                 progress = storageRatio,
                 modifier = Modifier.weight(1f)
             )
@@ -723,29 +723,29 @@ private fun TelemetryKpiGrid(
                 } else {
                     "Fallback Mode"
                 },
-                containerColor = MuseColors.LavenderBg,
-                borderColor = MuseColors.LavenderSoft,
-                accentColor = MuseColors.LavenderDeep,
-                barColor = MuseColors.LavenderDeep,
+                containerColor = MuseColors.NavyBg,
+                borderColor = MuseColors.NavySoft,
+                accentColor = MuseColors.NavyInk,
+                barColor = MuseColors.NavyInk,
                 progress = if (telemetry.multiProfileSupported) 1f else 0.4f,
                 modifier = Modifier.weight(1f)
             )
 
             val (probeLabel, probeBg, probeBorder, probeText, probeBar, probeProgress) = when {
                 telemetry.isProbing -> ProbeUiState(
-                    "Menguji...", MuseColors.YellowBg, MuseColors.YellowSoft, MuseColors.YellowInk, MuseColors.Yellow, 0.5f
+                    "Menguji...", MuseColors.SkyBg, MuseColors.SkySoft, MuseColors.SkyInk, MuseColors.Sky, 0.5f
                 )
                 telemetry.museOnline == true -> {
                     val ms = telemetry.museLatencyMs ?: 0L
                     ProbeUiState(
-                        "${ms} ms", MuseColors.OrangeBg, MuseColors.OrangeSoft, MuseColors.OrangeInk, MuseColors.Orange, (1f - (ms / 1500f)).coerceIn(0.25f, 1f)
+                        "${ms} ms", MuseColors.SlateBg, MuseColors.SlateSoft, MuseColors.SlateInk, MuseColors.Slate, (1f - (ms / 1500f)).coerceIn(0.25f, 1f)
                     )
                 }
                 telemetry.museOnline == false -> ProbeUiState(
-                    "Offline", MuseColors.PinkBg, MuseColors.PinkSoft, MuseColors.DangerInk, MuseColors.DangerRed, 0.18f
+                    "Offline", MuseColors.SteelBg, MuseColors.SteelSoft, MuseColors.DangerInk, MuseColors.DangerRed, 0.18f
                 )
                 else -> ProbeUiState(
-                    "-- ms", MuseColors.SurfaceWhite, MuseColors.BorderSubtle, MuseColors.TextSecondary, MuseColors.Teal, 0.12f
+                    "-- ms", MuseColors.SurfaceWhite, MuseColors.BorderSubtle, MuseColors.TextSecondary, MuseColors.Blue, 0.12f
                 )
             }
 
@@ -917,7 +917,7 @@ private fun AccountOpsSummaryCard(
                     Text(
                         text = "MUSE OPS • STATUS AKUN",
                         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.6.sp),
-                        color = MuseColors.TealInk
+                        color = MuseColors.BlueInk
                     )
                     Text(
                         text = "VM, pesan masuk & approval",
@@ -944,22 +944,22 @@ private fun AccountOpsSummaryCard(
                 HeaderMetaPill(
                     label = "VM Live",
                     value = "$liveCount/${accounts.size}",
-                    valueBg = MuseColors.TealBg,
-                    valueColor = MuseColors.TealInk,
+                    valueBg = MuseColors.BlueBg,
+                    valueColor = MuseColors.BlueInk,
                     modifier = Modifier.weight(1f)
                 )
                 HeaderMetaPill(
                     label = "Unread",
                     value = "$totalUnread",
-                    valueBg = if (totalUnread > 0) MuseColors.PinkSoft else MuseColors.SurfaceSand,
-                    valueColor = if (totalUnread > 0) MuseColors.PinkDeep else MuseColors.Ink,
+                    valueBg = if (totalUnread > 0) MuseColors.SteelSoft else MuseColors.SurfaceMuted,
+                    valueColor = if (totalUnread > 0) MuseColors.SteelInk else MuseColors.Ink,
                     modifier = Modifier.weight(1f)
                 )
                 HeaderMetaPill(
                     label = "Approval",
                     value = "$totalApprovals",
-                    valueBg = if (totalApprovals > 0) MuseColors.YellowBg else MuseColors.SurfaceSand,
-                    valueColor = if (totalApprovals > 0) MuseColors.YellowInk else MuseColors.Ink,
+                    valueBg = if (totalApprovals > 0) MuseColors.SkyBg else MuseColors.SurfaceMuted,
+                    valueColor = if (totalApprovals > 0) MuseColors.SkyInk else MuseColors.Ink,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -1006,11 +1006,11 @@ private fun AccountOpsSummaryCard(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Surface(shape = CircleShape, color = MuseColors.TealBg) {
+                                Surface(shape = CircleShape, color = MuseColors.BlueBg) {
                                     Text(
                                         text = "${account.scheduledTasks.size}",
                                         style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
-                                        color = MuseColors.TealInk,
+                                        color = MuseColors.BlueInk,
                                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                     )
                                 }
@@ -1071,7 +1071,7 @@ private fun AccountQuotaSummaryCard(
                     Text(
                         text = "KUOTA TOKEN MUSE.AI",
                         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.6.sp),
-                        color = MuseColors.TealInk
+                        color = MuseColors.BlueInk
                     )
                     Text(
                         text = "Weekly & Additional Tokens",
@@ -1081,12 +1081,12 @@ private fun AccountQuotaSummaryCard(
                 }
                 Surface(
                     shape = CircleShape,
-                    color = MuseColors.TealBg
+                    color = MuseColors.BlueBg
                 ) {
                     Text(
                         text = "${syncedAccounts.size}/${accounts.size} sync",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MuseColors.TealInk,
+                        color = MuseColors.BlueInk,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
@@ -1127,7 +1127,7 @@ private fun AccountQuotaSummaryCard(
                                 Text(
                                     text = quota.planName.ifEmpty { "Muse" },
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MuseColors.TealInk
+                                    color = MuseColors.BlueInk
                                 )
                             }
                             val weeklySummary = quota.weeklyUsedPercent?.let { pct ->

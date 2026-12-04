@@ -4,30 +4,46 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Neo-Bento Cream card container with Ink border -->
+    <!-- Koin dollar emas: rim gelap -->
     <path
-        android:fillColor="#FAF4DF"
-        android:strokeColor="#1B1B1F"
-        android:strokeWidth="2.6"
-        android:pathData="M37,27h34a10,10 0 0,1 10,10v34a10,10 0 0,1 -10,10h-34a10,10 0 0,1 -10,-10v-34a10,10 0 0,1 10,-10z" />
+        android:fillColor="#B45309"
+        android:pathData="M54,54m-31,0a31,31 0 1,1 62,0a31,31 0 1,1 -62,0" />
 
-    <!-- Subtle lavender accent bar at bottom of card -->
+    <!-- Koin dollar emas: muka koin -->
     <path
-        android:fillColor="#AFAAF5"
-        android:pathData="M34,74h40a2,2 0 0,1 0,4h-40a2,2 0 0,1 0,-4z" />
+        android:fillColor="#FBBF24"
+        android:pathData="M54,54m-28,0a28,28 0 1,1 56,0a28,28 0 1,1 -56,0" />
 
-    <!-- Bold Teal Deep M monogram -->
+    <!-- Ring detail dalam koin -->
     <path
-        android:fillColor="#1F5E52"
-        android:pathData="M37,68 L37,39 L44.5,39 L54,54 L63.5,39 L71,39 L71,68 L64.5,68 L64.5,49.5 L56,62.5 L52,62.5 L43.5,49.5 L43.5,68 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="1.5"
+        android:pathData="M54,54m-23,0a23,23 0 1,1 46,0a23,23 0 1,1 -46,0" />
 
-    <!-- Playful Yellow + Ink live telemetry badge on top-right -->
+    <!-- Kilau di tepi kiri atas koin -->
     <path
-        android:fillColor="#F6B531"
-        android:strokeColor="#1B1B1F"
-        android:strokeWidth="2"
-        android:pathData="M73,35m-6.5,0a6.5,6.5 0 1,1 13,0a6.5,6.5 0 1,1 -13,0" />
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeAlpha="0.45"
+        android:strokeLineCap="round"
+        android:pathData="M30,40 A28,28 0 0,1 44,28" />
+
+    <!-- Simbol $ : garis vertikal -->
     <path
-        android:fillColor="#F4768B"
-        android:pathData="M73,35m-2.5,0a2.5,2.5 0 1,1 5,0a2.5,2.5 0 1,1 -5,0" />
+        android:fillColor="#00000000"
+        android:strokeColor="#92400E"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,32 L54,76" />
+
+    <!-- Simbol $ : huruf S -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#92400E"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M62,41 C58,36 48,36 45,41 C42,46 44,50 50,52 C56,54 62,55 62,60 C62,65 58,69 52,69 C48,69 45,67 44,64" />
 </vector>

@@ -1,8 +1,8 @@
 # Muse Multi
 
-**Muse Multi** (`com.museai.container`) adalah aplikasi Android native (Kotlin + Jetpack Compose) yang berfungsi sebagai *container multi-akun* untuk `https://muse.ai`, dengan isolasi sesi penuh per profil melalui `androidx.webkit` (`ProfileStore` & `WebViewCompat.setProfile`). UI memakai gaya **Neo-Bento**.
+**Muse Multi** (`com.museai.container`) adalah aplikasi Android native (Kotlin + Jetpack Compose) yang berfungsi sebagai *container multi-akun* untuk `https://muse.ai`, dengan isolasi sesi penuh per profil melalui `androidx.webkit` (`ProfileStore` & `WebViewCompat.setProfile`). UI memakai gaya **Minimalis Putih-Biru** (background putih, aksen biru #0284C7).
 
-> **Versi saat ini:** `v1.3.1` (`versionCode 5`)
+> **Versi saat ini:** `v1.4.0` (`versionCode 6`)
 
 ---
 
@@ -17,6 +17,11 @@
 - **Workspace WebView (`WebViewWorkspaceScreen`)**: File chooser untuk upload, `DownloadManager` untuk unduhan, penanganan tombol *Back*, serta tombol pengalih akun **floating & draggable** yang menyimpan posisi terakhir.
 - **Sinkronisasi Kuota Token Otomatis (`v1.3.0`)**: Membaca kuota **Weekly** (persentase terpakai & tanggal reset) dan **Additional Tokens** (persentase terpakai, sisa token, status permanen) secara otomatis tanpa membuka menu General, melalui Server Action `fetchSubscriptionAction` pada sesi `muse.ai` yang sudah login.
 - **Release Optimization**: R8 minification (`isMinifyEnabled = true`), resource shrinking (`isShrinkResources = true`), akselerasi hardware, dan dukungan high refresh rate.
+
+### Fitur Baru v1.4.0 (broadcast & tema putih-biru)
+- **Satu Perintah, Semua Akun (`BroadcastSheet`)**: Tulis satu perintah, pilih akun target (default: akun AKTIF / yang punya cookie tersimpan), lalu perintah dikirim sebagai pesan chat ke Muse di setiap akun — berurutan, satu per satu, dengan status per akun (Menunggu / Mengirim... / Terkirim / Gagal / Sesi habis). Timeout 20 detik per akun; akun yang gagal dilewati tanpa menghentikan antrean. Akun yang sesinya kedaluwarsa dilewati otomatis. Pengiriman bersifat *best-effort*: kolom composer chat dicari lewat beberapa selector (`textarea`, `[contenteditable]`, `data-testid` composer/chat-input/message-input) dan tombol kirim/Enter — bila DOM muse.ai berubah, selector perlu disesuaikan dan hasilnya wajib dites langsung di HP.
+- **Tema Minimalis Putih-Biru**: Palet Neo-Bento (krem/teal/kuning/pink/lavender/oranye) diganti putih-biru — background putih #FFFFFF, biru primer #0284C7, teks slate; kartu 16dp, elevasi 1dp; aksen profil akun kini keluarga biru (Biru, Biru Tua, Navy, Sky, Steel, Slate).
+- **WebView Hangat 15 (`MAX_WARM_WEBVIEWS = 15`)**: Sebelumnya 3 — kini sampai 15 WebView akun tetap hangat di RAM supaya pindah akun & broadcast lebih cepat. Perhatian: 15 WebView hangat memakan RAM jauh lebih besar; bila HP terasa berat, turunkan lagi angkanya di `MuseWebViewManager.kt`.
 
 ### Fitur Baru v1.3.1 (deteksi akun & realtime ops)
 - **Auto-detect nama akun/companion (`detectedName`)**: Membaca identitas akun yang sedang login (`document.title` & data Identity) lalu menampilkannya sebagai subtitle pada kartu akun.
@@ -54,6 +59,7 @@ app/src/main/
 │       ├── MonitorPage.kt           # Halaman telemetri, statistik & kartu MUSE OPS (scheduled tasks)
 │       ├── SessionsPage.kt          # Halaman manajemen sesi RAM & cookie
 │       ├── AddAccountSheet.kt       # Bottom sheet pembuatan profil baru
+│       ├── BroadcastSheet.kt        # Bottom sheet "Satu Perintah, Semua Akun"
 │       ├── WebViewWorkspaceScreen.kt# WebView + floating account switcher + quick-bar (Chats/Search/Settings)
 │       ├── Models.kt                # Data model & enum UI (@Immutable)
 │       └── Theme.kt                 # Palet warna & tipografi Neo-Bento

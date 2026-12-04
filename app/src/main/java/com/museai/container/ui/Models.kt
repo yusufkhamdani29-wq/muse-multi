@@ -25,18 +25,35 @@ enum class AccentPreset(
     val label: String,
     val color: Color
 ) {
-    TEAL("mint", "Teal", Color(0xFF2A7566)),
-    YELLOW("amber", "Yellow", Color(0xFFF6B531)),
-    PINK("coral", "Pink", Color(0xFFF4768B)),
-    LAVENDER("lavender", "Violet", Color(0xFF4F49C4)),
-    ORANGE("emerald", "Orange", Color(0xFFF59A5B)),
-    CYAN("cyan", "Sky", Color(0xFF0284C7));
+    BLUE("blue", "Biru", Color(0xFF0284C7)),
+    DEEP_BLUE("deep-blue", "Biru Tua", Color(0xFF0369A1)),
+    NAVY("navy", "Navy", Color(0xFF1E3A5F)),
+    SKY("sky", "Sky", Color(0xFF38BDF8)),
+    STEEL("steel", "Steel", Color(0xFF64748B)),
+    SLATE("slate", "Slate", Color(0xFF334155));
 
     companion object {
         fun fromId(id: String): AccentPreset =
-            entries.firstOrNull { it.id == id } ?: TEAL
+            entries.firstOrNull { it.id == id } ?: BLUE
     }
 }
+
+enum class BroadcastStatus(val label: String) {
+    PENDING("Menunggu"),
+    SENDING("Mengirim..."),
+    SENT("Terkirim"),
+    FAILED("Gagal"),
+    EXPIRED("Sesi habis"),
+    SKIPPED("Dilewati")
+}
+
+@Immutable
+data class BroadcastResult(
+    val accountId: String,
+    val accountLabel: String,
+    val status: BroadcastStatus = BroadcastStatus.PENDING,
+    val detail: String = ""
+)
 
 @Immutable
 data class MuseUsageQuota(
@@ -55,7 +72,7 @@ data class MuseAccount(
     val id: String,
     val label: String,
     val status: AccountStatus = AccountStatus.NEW,
-    val accentId: String = AccentPreset.TEAL.id,
+    val accentId: String = AccentPreset.BLUE.id,
     val lastOpenedText: String = "Belum dibuka",
     val targetUrl: String = MUSE_BASE_URL,
     val openCount: Int = 0,

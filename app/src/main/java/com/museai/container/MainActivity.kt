@@ -27,6 +27,9 @@ import com.museai.container.ui.AccountFilter
 import com.museai.container.ui.AccountStatus
 import com.museai.container.ui.AccountSwitcherScreen
 import com.museai.container.ui.AddAccountSheet
+import com.museai.container.ui.BroadcastResult
+import com.museai.container.ui.BroadcastSheet
+import com.museai.container.ui.BroadcastStatus
 import com.museai.container.ui.DailyActivityPoint
 import com.museai.container.ui.HomeTab
 import com.museai.container.ui.HomeTelemetry
@@ -67,6 +70,9 @@ class MainActivity : ComponentActivity() {
     private var selectedFilter by mutableStateOf(AccountFilter.ALL)
     private var activeAccountId by mutableStateOf<String?>(null)
     private var showAddSheet by mutableStateOf(false)
+    private var showBroadcastSheet by mutableStateOf(false)
+    private var broadcastResults by mutableStateOf<List<BroadcastResult>>(emptyList())
+    private var isBroadcasting by mutableStateOf(false)
     private var telemetry by mutableStateOf(HomeTelemetry())
     private var dailyActivity by mutableStateOf<List<DailyActivityPoint>>(emptyList())
     private var cookieAccountIds by mutableStateOf<Set<String>>(emptySet())
@@ -128,6 +134,7 @@ class MainActivity : ComponentActivity() {
                         onRefreshTelemetry = { refreshTelemetry(probeNetwork = true, checkCookies = true) },
                         onOpenAccount = { target -> openAccount(target) },
                         onAddAccountClick = { showAddSheet = true },
+                        onBroadcastClick = { showBroadcastSheet = true },
                         onRenameAccount = { target, newLabel -> renameAccount(target, newLabel) },
                         onResetSession = { target -> resetAccountSession(target) },
                         onDeleteAccount = { target -> deleteAccount(target) },
@@ -143,6 +150,17 @@ class MainActivity : ComponentActivity() {
                                 showAddSheet = false
                                 createAndOpenAccount(label, accentId)
                             }
+                        )
+                    }
+
+                    if (showBroadcastSheet) {
+                        BroadcastSheet(
+                            accounts = accounts,
+                            cookieAccountIds = cookieAccountIds,
+                            results = broadcastResults,
+                            isBroadcasting = isBroadcasting,
+                            onDismiss = { showBroadcastSheet = false },
+                            onSend = { command, targetIds -> startBroadcast(command, targetIds) }
                         )
                     }
                 } else {
@@ -298,19 +316,19 @@ class MainActivity : ComponentActivity() {
     @Suppress("DEPRECATION")
     private fun configureSystemBars(isHome: Boolean) {
         if (isHome) {
-            window.statusBarColor = 0xFF2A7566.toInt()
-            window.navigationBarColor = 0xFFFAF4DF.toInt()
+            window.statusBarColor = 0xFF0284C7.toInt()
+            window.navigationBarColor = 0xFFFFFFFF.toInt()
             WindowCompat.getInsetsController(window, window.decorView).apply {
                 isAppearanceLightStatusBars = false
                 isAppearanceLightNavigationBars = true
             }
         } else {
-            val obsidian = 0xFF060A07.toInt()
-            window.statusBarColor = obsidian
-            window.navigationBarColor = obsidian
+            val workspaceBg = 0xFFFFFFFF.toInt()
+            window.statusBarColor = workspaceBg
+            window.navigationBarColor = workspaceBg
             WindowCompat.getInsetsController(window, window.decorView).apply {
-                isAppearanceLightStatusBars = false
-                isAppearanceLightNavigationBars = false
+                isAppearanceLightStatusBars = true
+                isAppearanceLightNavigationBars = true
             }
         }
     }
@@ -368,6 +386,38 @@ class MainActivity : ComponentActivity() {
         dailyActivity = accountRepository.loadRecentDailyActivity()
         sessionStartElapsedMs = SystemClock.elapsedRealtime()
         activeAccountId = account.id
+    }
+
+    /**
+     * Broadcast "Satu Perintah, Semua Akun": kirim [command] ke setiap akun
+     * target secara berurutan lewat [MuseWebViewManager.broadcastCommand].
+     * Hasil per akun mengalir ke [broadcastResults] dan tampil di sheet.
+     */
+    private fun startBroadcast(command: String, targetAccountIds: List<String>) {
+        if (isBroadcasting) return
+        val targets = accounts.filter { it.id in targetAccountIds }
+        if (targets.isEmpty() || command.isBlank()) return
+        isBroadcasting = true
+        broadcastResults = targets.map {
+            BroadcastResult(it.id, it.label, BroadcastStatus.PENDING)
+        }
+        lifecycleScope.launch {
+            try {
+                webViewManager.broadcastCommand(
+                    context = this@MainActivity,
+                    accounts = targets,
+                    command = command,
+                    onResult = { result ->
+                        broadcastResults = broadcastResults.map {
+                            if (it.accountId == result.accountId) result else it
+                        }
+                    }
+                )
+            } finally {
+                isBroadcasting = false
+                refreshTelemetry(probeNetwork = false, checkCookies = true)
+            }
+        }
     }
 
     private fun createAndOpenAccount(label: String, accentId: String) {

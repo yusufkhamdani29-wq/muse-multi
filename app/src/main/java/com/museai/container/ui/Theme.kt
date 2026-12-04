@@ -22,79 +22,78 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Palet Neo-Bento Editorial terinspirasi monitor.gtplabs.id:
- * Canvas Cream (#FAF4DF), Ink (#1B1B1F), Teal (#2A7566),
- * Yellow (#F6B531), Pink (#F4768B), Lavender (#AFAAF5), Orange (#F59A5B).
+ * Palet Minimalis Putih-Biru:
+ * Canvas Putih (#FFFFFF), Ink Slate (#0F172A), Biru primer (#0284C7),
+ * Sky (#38BDF8), Navy (#1E3A5F), Steel/Slate abu-biru.
+ * Menggantikan palet Neo-Bento lama (krem/teal/kuning/pink/lavender/oranye).
  */
 object MuseColors {
-    val CanvasBg = Color(0xFFFAF4DF)
+    val CanvasBg = Color(0xFFFFFFFF)
     val SurfaceWhite = Color(0xFFFFFFFF)
-    val SurfaceSand = Color(0xFFEFE7CB)
-    val Ink = Color(0xFF1B1B1F)
+    val SurfaceMuted = Color(0xFFF1F5F9)
+    val Ink = Color(0xFF0F172A)
 
-    val TextPrimary = Color(0xFF1B1B1F)
-    val TextSecondary = Color(0xFF46443C)
-    val TextMuted = Color(0xFF5E5A4D)
+    val TextPrimary = Color(0xFF0F172A)
+    val TextSecondary = Color(0xFF475569)
+    val TextMuted = Color(0xFF94A3B8)
 
-    val Teal = Color(0xFF2A7566)
-    val TealDeep = Color(0xFF1F5E52)
-    val TealSoft = Color(0xFFBFE3D8)
-    val TealBg = Color(0xFFE6F4EF)
-    val TealInk = Color(0xFF14493F)
+    val Blue = Color(0xFF0284C7)
+    val BlueDeep = Color(0xFF0369A1)
+    val BlueSoft = Color(0xFFBAE6FD)
+    val BlueBg = Color(0xFFF0F9FF)
+    val BlueInk = Color(0xFF075985)
 
-    val Yellow = Color(0xFFF6B531)
-    val YellowSoft = Color(0xFFFFE08A)
-    val YellowBg = Color(0xFFFFF6D4)
-    val YellowInk = Color(0xFF5C3D00)
+    val Sky = Color(0xFF38BDF8)
+    val SkySoft = Color(0xFFE0F2FE)
+    val SkyBg = Color(0xFFF0F9FF)
+    val SkyInk = Color(0xFF0C4A6E)
 
-    val Pink = Color(0xFFF4768B)
-    val PinkSoft = Color(0xFFFFC9D2)
-    val PinkBg = Color(0xFFFFEDEF)
-    val PinkDeep = Color(0xFFA3203E)
+    val Steel = Color(0xFF64748B)
+    val SteelSoft = Color(0xFFE2E8F0)
+    val SteelBg = Color(0xFFF8FAFC)
+    val SteelInk = Color(0xFF334155)
 
-    val Lavender = Color(0xFFAFAAF5)
-    val LavenderSoft = Color(0xFFD5D2FF)
-    val LavenderBg = Color(0xFFEEEDFF)
-    val LavenderDeep = Color(0xFF4F49C4)
+    val Navy = Color(0xFF1E3A5F)
+    val NavySoft = Color(0xFFDBEAFE)
+    val NavyBg = Color(0xFFEFF6FF)
+    val NavyInk = Color(0xFF1E3A5F)
 
-    val Orange = Color(0xFFF59A5B)
-    val OrangeSoft = Color(0xFFFFD2AE)
-    val OrangeBg = Color(0xFFFFEBDB)
-    val OrangeInk = Color(0xFF6E3300)
+    val Slate = Color(0xFF0EA5E9)
+    val SlateSoft = Color(0xFFE0F2FE)
+    val SlateBg = Color(0xFFF0F9FF)
+    val SlateInk = Color(0xFF0C4A6E)
 
-    val BorderSubtle = Color(0x1F1B1B1F)
-    val BorderStrong = Color(0x381B1B1F)
+    val BorderSubtle = Color(0xFFE2E8F0)
+    val BorderStrong = Color(0xFFCBD5E1)
 
-    // Dark workspace tokens for WebView screen (muse.ai)
-    val ObsidianBg = Color(0xFF060A07)
-    val SurfaceGlass = Color(0xEB1B1B1F)
-    val SurfaceElevated = Color(0xFF141816)
-    val MintPrimary = Color(0xFF7BF1A8)
-    val MintBright = Color(0xFFA3F7BE)
-    val InkOnMint = Color(0xFF06110A)
-    val WorkspaceTextPrimary = Color(0xFFF7F7F5)
-    val WorkspaceTextSecondary = Color(0xFFB7C0B9)
-    val WorkspaceTextMuted = Color(0xFF8A948D)
-    val WorkspaceBorder = Color(0x33FFFFFF)
+    // Chrome native workspace (floating switcher / quick-bar) — putih-biru.
+    // Latar belakang WebView di belakang situs muse.ai tetap gelap (diatur di MuseWebViewManager).
+    val WorkspaceBg = Color(0xFFFFFFFF)
+    val WorkspaceGlass = Color(0xF2FFFFFF)
+    val WorkspaceSurface = Color(0xFFFFFFFF)
+    val WorkspaceTextPrimary = Color(0xFF0F172A)
+    val WorkspaceTextSecondary = Color(0xFF475569)
+    val WorkspaceTextMuted = Color(0xFF94A3B8)
+    val WorkspaceBorder = Color(0xFFE2E8F0)
 
-    val StatusActive = Teal
-    val StatusNew = Yellow
+    val StatusActive = Blue
+    val StatusNew = Sky
     val DangerRed = Color(0xFFE5506A)
     val DangerInk = Color(0xFF8F1530)
 }
 
 private val MuseLightColorScheme = lightColorScheme(
-    primary = MuseColors.Teal,
+    primary = MuseColors.Blue,
     onPrimary = Color.White,
-    primaryContainer = MuseColors.TealBg,
-    onPrimaryContainer = MuseColors.TealInk,
-    secondary = MuseColors.Yellow,
+    primaryContainer = MuseColors.BlueBg,
+    onPrimaryContainer = MuseColors.BlueInk,
+    secondary = MuseColors.Sky,
     onSecondary = MuseColors.Ink,
     background = MuseColors.CanvasBg,
     onBackground = MuseColors.Ink,
     surface = MuseColors.SurfaceWhite,
     onSurface = MuseColors.Ink,
-    surfaceVariant = MuseColors.SurfaceSand,
+    surfaceVariant = MuseColors.SurfaceMuted,
     onSurfaceVariant = MuseColors.TextSecondary,
     outline = MuseColors.BorderSubtle,
     error = MuseColors.DangerRed,
@@ -186,11 +185,11 @@ fun MonitorCanvasBackground(
 @Composable
 fun BentoCard(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(24.dp),
+    shape: Shape = RoundedCornerShape(16.dp),
     containerColor: Color = MuseColors.SurfaceWhite,
     borderColor: Color = MuseColors.BorderSubtle,
     borderWidth: Dp = 1.dp,
-    shadowElevation: Dp = 2.dp,
+    shadowElevation: Dp = 1.dp,
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {

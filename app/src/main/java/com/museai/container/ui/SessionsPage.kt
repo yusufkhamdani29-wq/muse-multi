@@ -84,8 +84,8 @@ fun SessionsPage(
         item(key = "ram_summary", contentType = "summary") {
             BentoCard(
                 shape = RoundedCornerShape(24.dp),
-                containerColor = MuseColors.LavenderBg,
-                borderColor = MuseColors.LavenderSoft,
+                containerColor = MuseColors.NavyBg,
+                borderColor = MuseColors.NavySoft,
                 shadowElevation = 0.dp
             ) {
                 Column(
@@ -113,7 +113,7 @@ fun SessionsPage(
                                 Icon(
                                     imageVector = Icons.Rounded.Memory,
                                     contentDescription = null,
-                                    tint = MuseColors.LavenderDeep,
+                                    tint = MuseColors.NavyInk,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -135,8 +135,7 @@ fun SessionsPage(
                             Surface(
                                 onClick = onCloseAllWarmTabs,
                                 shape = CircleShape,
-                                color = MuseColors.Yellow,
-                                border = BorderStroke(1.5.dp, MuseColors.Ink)
+                                color = MuseColors.Blue
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -146,13 +145,13 @@ fun SessionsPage(
                                     Icon(
                                         imageVector = Icons.Rounded.CleaningServices,
                                         contentDescription = null,
-                                        tint = MuseColors.Ink,
+                                        tint = Color.White,
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Text(
                                         text = "Bebaskan",
                                         style = MaterialTheme.typography.labelMedium,
-                                        color = MuseColors.Ink
+                                        color = Color.White
                                     )
                                 }
                             }
@@ -162,7 +161,7 @@ fun SessionsPage(
                     Text(
                         text = "Menutup tab RAM melepaskan memori WebView tanpa menghapus cookie login akun.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MuseColors.LavenderDeep
+                        color = MuseColors.NavyInk
                     )
                 }
             }
@@ -229,7 +228,7 @@ fun SessionsPage(
                             Text(
                                 text = "Warm di RAM • ${formatCompactDuration(account.totalSessionSeconds)}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MuseColors.TealInk,
+                                color = MuseColors.BlueInk,
                                 maxLines = 1
                             )
                         }
@@ -237,7 +236,7 @@ fun SessionsPage(
                         Surface(
                             onClick = { onOpenAccount(account) },
                             shape = CircleShape,
-                            color = MuseColors.Teal
+                            color = MuseColors.Blue
                         ) {
                             Box(
                                 modifier = Modifier
@@ -257,8 +256,8 @@ fun SessionsPage(
                         Surface(
                             onClick = { onCloseWarmTab(account) },
                             shape = CircleShape,
-                            color = MuseColors.PinkBg,
-                            border = BorderStroke(1.dp, MuseColors.PinkSoft)
+                            color = MuseColors.SteelBg,
+                            border = BorderStroke(1.dp, MuseColors.SteelSoft)
                         ) {
                             Box(
                                 modifier = Modifier.size(34.dp),
@@ -267,7 +266,7 @@ fun SessionsPage(
                                 Icon(
                                     imageVector = Icons.Rounded.Close,
                                     contentDescription = "Tutup tab RAM ${account.label}",
-                                    tint = MuseColors.PinkDeep,
+                                    tint = MuseColors.SteelInk,
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
@@ -292,12 +291,12 @@ fun SessionsPage(
                 )
                 Surface(
                     shape = CircleShape,
-                    color = MuseColors.TealBg
+                    color = MuseColors.BlueBg
                 ) {
                     Text(
                         text = "${cookieAccounts.size}/${accounts.size} profil",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MuseColors.TealInk,
+                        color = MuseColors.BlueInk,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
@@ -308,8 +307,8 @@ fun SessionsPage(
             item(key = "no_cookies", contentType = "empty") {
                 BentoCard(
                     shape = RoundedCornerShape(22.dp),
-                    containerColor = MuseColors.TealBg,
-                    borderColor = MuseColors.TealSoft,
+                    containerColor = MuseColors.BlueBg,
+                    borderColor = MuseColors.BlueSoft,
                     shadowElevation = 0.dp
                 ) {
                     Row(
@@ -322,13 +321,13 @@ fun SessionsPage(
                         Icon(
                             imageVector = Icons.Rounded.Lock,
                             contentDescription = null,
-                            tint = MuseColors.TealInk,
+                            tint = MuseColors.BlueInk,
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
                             text = "Belum ada profil yang menyimpan cookie login muse.ai.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MuseColors.TealInk
+                            color = MuseColors.BlueInk
                         )
                     }
                 }
@@ -356,13 +355,13 @@ fun SessionsPage(
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(MuseColors.TealBg),
+                                .background(MuseColors.BlueBg),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Lock,
                                 contentDescription = null,
-                                tint = MuseColors.TealInk,
+                                tint = MuseColors.BlueInk,
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -387,8 +386,8 @@ fun SessionsPage(
                         Surface(
                             onClick = { onResetSession(account) },
                             shape = CircleShape,
-                            color = MuseColors.OrangeBg,
-                            border = BorderStroke(1.dp, MuseColors.OrangeSoft)
+                            color = MuseColors.SlateBg,
+                            border = BorderStroke(1.dp, MuseColors.SlateSoft)
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -398,13 +397,13 @@ fun SessionsPage(
                                 Icon(
                                     imageVector = Icons.Rounded.Refresh,
                                     contentDescription = null,
-                                    tint = MuseColors.OrangeInk,
+                                    tint = MuseColors.SlateInk,
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Text(
                                     text = "Reset",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MuseColors.OrangeInk
+                                    color = MuseColors.SlateInk
                                 )
                             }
                         }
@@ -416,8 +415,8 @@ fun SessionsPage(
         item(key = "isolation_badge", contentType = "footer_info") {
             BentoCard(
                 shape = RoundedCornerShape(22.dp),
-                containerColor = MuseColors.TealBg,
-                borderColor = MuseColors.TealSoft,
+                containerColor = MuseColors.BlueBg,
+                borderColor = MuseColors.BlueSoft,
                 shadowElevation = 0.dp
             ) {
                 Column(
@@ -433,7 +432,7 @@ fun SessionsPage(
                             "Mode WebView Fallback"
                         },
                         style = MaterialTheme.typography.labelLarge,
-                        color = MuseColors.TealInk
+                        color = MuseColors.BlueInk
                     )
                     Text(
                         text = "Engine WebView v${telemetry.webViewVersion} • Total data profil ${formatBytes(telemetry.profileStorageBytes)}",
